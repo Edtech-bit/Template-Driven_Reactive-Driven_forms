@@ -1,0 +1,66 @@
+/* Reset some default spacing */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* Page container (optional if you wrap content in a div) */
+:host {
+  display: block;
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Title styling */
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  color: #2c3e50;
+}
+
+/* Navigation styling */
+nav {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Links */
+nav a {
+  text-decoration: none;
+  color: #3498db;
+  font-weight: 600;
+  margin: 0 10px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+nav a:hover {
+  background-color: #3498db;
+  color: #fff;
+}
+
+/* Active router link (Angular adds this class automatically) */
+nav a.router-link-active {
+  background-color: #2c3e50;
+  color: #fff;
+}
+
+/* Divider */
+hr {
+  margin: 30px 0;
+  border: none;
+  height: 1px;
+  background-color: #ddd;
+}
+
+/* Router outlet content spacing */
+router-outlet + * {
+  display: block;
+  margin-top: 20px;
+}

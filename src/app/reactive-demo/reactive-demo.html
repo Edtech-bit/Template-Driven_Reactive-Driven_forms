@@ -1,0 +1,53 @@
+<h3>Reactive Form</h3>
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+  <input type="text" formControlName="username" placeholder="Enter username" />
+  <br><br>
+
+  <input type="email" formControlName="email" placeholder="Enter email" />
+  <br><br>
+
+  <input type="password" formControlName="password" placeholder="Enter password" />
+  <br><br>
+
+  <select formControlName="role">
+    <option value="">Select role</option>
+    <option value="admin">Admin</option>
+    <option value="user">User</option>
+    <option value="guest">Guest</option>
+  </select>
+  <br><br>
+
+  Gender:
+  <input type="radio" value="Male" formControlName="gender"> Male
+  <input type="radio" value="Female" formControlName="gender"> Female
+  <br><br>
+
+  <select formControlName="status">
+    <option value="">Select Status</option>
+    <option value="Permanent">Permanent</option>
+    <option value="Probationary">Probationary</option>
+  </select>
+  <br><br>
+
+  <textarea formControlName="comments" placeholder="Enter comments"></textarea>
+  <br><br>
+
+  <button type="submit" [disabled]="!myForm.valid">Submit</button>
+</form>
+
+<!-- Display submitted data -->
+<div *ngIf="submittedData">
+  <h4>Form Submitted Successfully!</h4>
+  <table border="1" cellpadding="5" cellspacing="0">
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Username</td><td>{{ submittedData.username }}</td></tr>
+    <tr><td>Email</td><td>{{ submittedData.email }}</td></tr>
+    <tr><td>Password</td><td>{{ submittedData.password }}</td></tr>
+    <tr><td>Role</td><td>{{ submittedData.role }}</td></tr>
+    <tr><td>Gender</td><td>{{ submittedData.gender }}</td></tr>
+    <tr><td>Status</td><td>{{ submittedData.status }}</td></tr>
+    <tr><td>Comments</td><td>{{ submittedData.comments }}</td></tr>
+  </table>
+</div>
