@@ -10,10 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./reactive-demo.css']
 })
 export class ReactiveDemo {
-
   myForm: FormGroup;
-
-  // Store submitted data
   submittedData: any = null;
 
   constructor(private fb: FormBuilder) {
@@ -28,17 +25,15 @@ export class ReactiveDemo {
     });
   }
 
+  isInvalid(controlName: string): boolean {
+    const control = this.myForm.get(controlName);
+    return !!(control && control.invalid && (control.dirty || control.touched));
+  }
+
   onSubmit() {
     if (this.myForm.valid) {
       this.submittedData = this.myForm.value;
-
-      // Reset the form
       this.myForm.reset();
     }
-  }
-
-  isInvalid(controlName: string): boolean {
-    const control = this.myForm.get(controlName);
-    return !!(control && control.invalid && control.touched);
   }
 }

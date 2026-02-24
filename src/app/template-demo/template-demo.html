@@ -1,46 +1,67 @@
 <h3>Template Driven Form</h3>
 
-<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)" novalidate>
 
-  <input type="text" name="username" [(ngModel)]="username" placeholder="Enter username" required />
-  <br><br>
+  <!-- Username -->
+  <input type="text" name="username" [(ngModel)]="username" placeholder="Enter username" required #usernameRef="ngModel" />
+  <div class="error" *ngIf="usernameRef.invalid && usernameRef.touched">
+    Username is required
+  </div>
+  <br>
 
-  <input type="email" name="email" [(ngModel)]="email" placeholder="Enter email" required email />
-  <br><br>
+  <!-- Email -->
+  <input type="email" name="email" [(ngModel)]="email" placeholder="Enter email" required email #emailRef="ngModel" />
+  <div class="error" *ngIf="emailRef.invalid && emailRef.touched">
+    <span *ngIf="emailRef.errors?.['required']">Email is required</span>
+    <span *ngIf="emailRef.errors?.['email']">Enter a valid email</span>
+  </div>
+  <br>
 
-  <input type="password" name="password" [(ngModel)]="password" placeholder="Enter password" required minlength="6" />
-  <br><br>
+  <!-- Password -->
+  <input type="password" name="password" [(ngModel)]="password" placeholder="Enter password" required minlength="6" #passwordRef="ngModel" />
+  <div class="error" *ngIf="passwordRef.invalid && passwordRef.touched">
+    <span *ngIf="passwordRef.errors?.['required']">Password is required</span>
+    <span *ngIf="passwordRef.errors?.['minlength']">Password must be at least 6 characters</span>
+  </div>
+  <br>
 
-  <select name="role" [(ngModel)]="role" required>
+  <!-- Role -->
+  <select name="role" [(ngModel)]="role" required #roleRef="ngModel">
     <option value="">Select role</option>
     <option value="admin">Admin</option>
     <option value="user">User</option>
     <option value="guest">Guest</option>
   </select>
-  <br><br>
+  <div class="error" *ngIf="roleRef.invalid && roleRef.touched">Role is required</div>
+  <br>
 
+  <!-- Gender -->
   Gender:
-  <input type="radio" name="gender" value="Male" [(ngModel)]="gender"> Male
+  <input type="radio" name="gender" value="Male" [(ngModel)]="gender" required #genderRef="ngModel"> Male
   <input type="radio" name="gender" value="Female" [(ngModel)]="gender"> Female
-  <br><br>
+  <div class="error" *ngIf="genderRef.invalid && genderRef.touched">Gender is required</div>
+  <br>
 
-  <select name="status" [(ngModel)]="status" required>
+  <!-- Status -->
+  <select name="status" [(ngModel)]="status" required #statusRef="ngModel">
     <option value="">Select Status</option>
     <option value="Permanent">Permanent</option>
     <option value="Probationary">Probationary</option>
   </select>
-  <br><br>
+  <div class="error" *ngIf="statusRef.invalid && statusRef.touched">Status is required</div>
+  <br>
 
+  <!-- Comments -->
   <textarea name="comments" [(ngModel)]="comments" placeholder="Enter comments"></textarea>
-  <br><br>
+  <br>
 
   <button type="submit" [disabled]="!myForm.valid">Submit</button>
 </form>
 
 <!-- Display submitted data -->
-<div *ngIf="submittedData">
+<div *ngIf="submittedData" class="submitted">
   <h4>Form Submitted Successfully!</h4>
-  <table border="1" cellpadding="5" cellspacing="0">
+  <table>
     <tr><th>Field</th><th>Value</th></tr>
     <tr><td>Username</td><td>{{ submittedData.username }}</td></tr>
     <tr><td>Email</td><td>{{ submittedData.email }}</td></tr>

@@ -1,46 +1,70 @@
 <h3>Reactive Form</h3>
 
-<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()" novalidate>
 
+  <!-- Username -->
   <input type="text" formControlName="username" placeholder="Enter username" />
-  <br><br>
+  <div class="error" *ngIf="isInvalid('username')">
+    Username is required
+  </div>
+  <br>
 
+  <!-- Email -->
   <input type="email" formControlName="email" placeholder="Enter email" />
-  <br><br>
+  <div class="error" *ngIf="isInvalid('email')">
+    <span *ngIf="myForm.get('email')?.errors?.['required']">Email is required</span>
+    <span *ngIf="myForm.get('email')?.errors?.['email']">Enter a valid email</span>
+  </div>
+  <br>
 
+  <!-- Password -->
   <input type="password" formControlName="password" placeholder="Enter password" />
-  <br><br>
+  <div class="error" *ngIf="isInvalid('password')">
+    <span *ngIf="myForm.get('password')?.errors?.['required']">Password is required</span>
+    <span *ngIf="myForm.get('password')?.errors?.['minlength']">
+      Password must be at least 6 characters
+    </span>
+  </div>
+  <br>
 
+  <!-- Role -->
   <select formControlName="role">
     <option value="">Select role</option>
     <option value="admin">Admin</option>
     <option value="user">User</option>
     <option value="guest">Guest</option>
   </select>
-  <br><br>
+  <div class="error" *ngIf="isInvalid('role')">Role is required</div>
+  <br>
 
+  <!-- Gender -->
   Gender:
   <input type="radio" value="Male" formControlName="gender"> Male
   <input type="radio" value="Female" formControlName="gender"> Female
-  <br><br>
+  <div class="error" *ngIf="isInvalid('gender')">Gender is required</div>
+  <br>
 
+  <!-- Status -->
   <select formControlName="status">
     <option value="">Select Status</option>
     <option value="Permanent">Permanent</option>
     <option value="Probationary">Probationary</option>
   </select>
-  <br><br>
+  <div class="error" *ngIf="isInvalid('status')">Status is required</div>
+  <br>
 
+  <!-- Comments -->
   <textarea formControlName="comments" placeholder="Enter comments"></textarea>
-  <br><br>
+  <br>
 
   <button type="submit" [disabled]="!myForm.valid">Submit</button>
+
 </form>
 
 <!-- Display submitted data -->
-<div *ngIf="submittedData">
+<div *ngIf="submittedData" class="submitted">
   <h4>Form Submitted Successfully!</h4>
-  <table border="1" cellpadding="5" cellspacing="0">
+  <table>
     <tr><th>Field</th><th>Value</th></tr>
     <tr><td>Username</td><td>{{ submittedData.username }}</td></tr>
     <tr><td>Email</td><td>{{ submittedData.email }}</td></tr>
